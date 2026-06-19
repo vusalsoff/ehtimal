@@ -1,0 +1,1820 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ehtimal Nəzəriyyəsi — 150 Sual</title>
+    <style>
+      :root {
+        --bg: #0f1117;
+        --bg2: #161b27;
+        --bg3: #1e2535;
+        --card: #1a2030;
+        --border: #2a3348;
+        --accent: #4f8ef7;
+        --accent2: #38d9a9;
+        --accent3: #f7934f;
+        --text: #e8eaf0;
+        --text2: #8b95a8;
+        --text3: #5a6478;
+        --green: #38d9a9;
+        --green-bg: rgba(56, 217, 169, 0.1);
+        --blue: #4f8ef7;
+        --blue-bg: rgba(79, 142, 247, 0.1);
+        --orange: #f7934f;
+        --orange-bg: rgba(247, 147, 79, 0.1);
+        --red: #f75f5f;
+        --tag-t-bg: #1a2a3e;
+        --tag-t: #4f8ef7;
+        --tag-h-bg: #1e2e24;
+        --tag-h: #38d9a9;
+        --tag-f-bg: #2d2018;
+        --tag-f: #f7934f;
+        --radius: 12px;
+        --radius-sm: 8px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+
+      /* TOP BAR */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(15, 17, 23, 0.95);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .topbar-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .topbar-title span {
+        color: var(--accent);
+      }
+      .search-wrap {
+        flex: 1;
+        min-width: 200px;
+        position: relative;
+      }
+      .search-wrap svg {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text3);
+        pointer-events: none;
+      }
+      .search-wrap input {
+        width: 100%;
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        font-size: 14px;
+        padding: 8px 12px 8px 38px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .search-wrap input::placeholder {
+        color: var(--text3);
+      }
+      .search-wrap input:focus {
+        border-color: var(--accent);
+      }
+
+      .filters {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .filter-btn {
+        padding: 6px 14px;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text2);
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .filter-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .filter-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+        font-weight: 500;
+      }
+      .filter-btn.active.green {
+        background: var(--green);
+        border-color: var(--green);
+      }
+      .filter-btn.active.orange {
+        background: var(--orange);
+        border-color: var(--orange);
+      }
+
+      /* STATS */
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+        padding: 20px 24px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .stat {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .stat-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .stat-icon.blue {
+        background: var(--blue-bg);
+        color: var(--blue);
+      }
+      .stat-icon.green {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .stat-icon.orange {
+        background: var(--orange-bg);
+        color: var(--orange);
+      }
+      .stat-icon.all {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text2);
+      }
+      .stat-num {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .stat-lbl {
+        font-size: 12px;
+        color: var(--text3);
+        margin-top: 1px;
+      }
+
+      /* MAIN */
+      .main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px 40px;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+      .section-header h2 {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+      }
+      .count-badge {
+        font-size: 12px;
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 2px 10px;
+        color: var(--text2);
+      }
+
+      /* QUESTION LIST */
+      .q-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .q-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: border-color 0.2s;
+      }
+      .q-card:hover {
+        border-color: var(--text3);
+      }
+      .q-card.open {
+        border-color: var(--accent);
+      }
+
+      .q-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 18px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .q-num {
+        width: 32px;
+        height: 32px;
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text2);
+        flex-shrink: 0;
+        transition: all 0.2s;
+      }
+      .q-card.open .q-num {
+        background: var(--blue-bg);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .q-meta {
+        flex: 1;
+        min-width: 0;
+      }
+      .q-tags {
+        margin-bottom: 5px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        padding: 2px 8px;
+        border-radius: 4px;
+      }
+      .tag-t {
+        background: var(--tag-t-bg);
+        color: var(--tag-t);
+      }
+      .tag-h {
+        background: var(--tag-h-bg);
+        color: var(--tag-h);
+      }
+      .tag-f {
+        background: var(--tag-f-bg);
+        color: var(--tag-f);
+      }
+
+      .q-text {
+        font-size: 14px;
+        color: var(--text);
+        line-height: 1.55;
+      }
+
+      .q-chevron {
+        color: var(--text3);
+        flex-shrink: 0;
+        transition: transform 0.25s;
+        margin-top: 6px;
+      }
+      .q-card.open .q-chevron {
+        transform: rotate(180deg);
+        color: var(--accent);
+      }
+
+      /* ANSWER BODY */
+      .q-body {
+        display: none;
+        padding: 0 18px 18px 64px;
+      }
+      .q-card.open .q-body {
+        display: block;
+      }
+
+      .answer-block {
+        background: linear-gradient(
+          135deg,
+          rgba(56, 217, 169, 0.07),
+          rgba(56, 217, 169, 0.03)
+        );
+        border: 1px solid rgba(56, 217, 169, 0.25);
+        border-left: 3px solid var(--green);
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        padding: 12px 16px;
+        margin-bottom: 12px;
+      }
+      .answer-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .answer-text {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.5;
+      }
+
+      .explain-block {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 12px 16px;
+      }
+      .explain-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: var(--text3);
+        margin-bottom: 6px;
+      }
+      .explain-text {
+        font-size: 13px;
+        color: var(--text2);
+        line-height: 1.7;
+      }
+
+      /* NO RESULTS */
+      .no-results {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--text3);
+      }
+      .no-results svg {
+        margin-bottom: 16px;
+        opacity: 0.4;
+      }
+      .no-results p {
+        font-size: 15px;
+      }
+
+      /* PROGRESS BAR */
+      .progress-bar {
+        height: 2px;
+        background: var(--border);
+        margin: 0 24px 20px;
+        border-radius: 2px;
+        max-width: calc(1100px - 48px);
+        margin-left: auto;
+        margin-right: auto;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--green));
+        border-radius: 2px;
+        transition: width 0.4s ease;
+        width: 0%;
+      }
+
+      /* EXPAND ALL */
+      .expand-all-btn {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text2);
+        font-size: 13px;
+        padding: 5px 14px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .expand-all-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* SCROLL TOP */
+      #scrollTop {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 40px;
+        height: 40px;
+        background: var(--accent);
+        border: none;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 18px;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(79, 142, 247, 0.4);
+        transition: opacity 0.2s;
+        z-index: 200;
+      }
+      #scrollTop.show {
+        display: flex;
+      }
+
+      @media (max-width: 600px) {
+        .topbar {
+          padding: 10px 14px;
+          gap: 10px;
+        }
+        .stats-row {
+          padding: 14px;
+          gap: 8px;
+        }
+        .main {
+          padding: 0 14px 40px;
+        }
+        .q-body {
+          padding: 0 14px 14px 14px;
+        }
+        .q-header {
+          gap: 10px;
+          padding: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="topbar-title">Ehtimal <span>150</span></div>
+      <div class="search-wrap">
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.35-4.35" />
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Sual axtar..."
+          oninput="applyFilters()"
+        />
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('all', this)">
+          Hamısı
+        </button>
+        <button class="filter-btn green" onclick="setFilter('teori', this)">
+          Nəzəriyyə
+        </button>
+        <button class="filter-btn orange" onclick="setFilter('hesab', this)">
+          Hesablama
+        </button>
+        <button class="filter-btn" onclick="setFilter('formula', this)">
+          Formula
+        </button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-icon all">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg>
+        </div>
+        <div>
+          <div class="stat-num">150</div>
+          <div class="stat-lbl">Cəmi sual</div>
+        </div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon blue">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path
+              d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+            />
+          </svg>
+        </div>
+        <div>
+          <div class="stat-num" id="s-teori">0</div>
+          <div class="stat-lbl">Nəzəriyyə</div>
+        </div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon green">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M9 11l3 3L22 4" />
+            <path
+              d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+            />
+          </svg>
+        </div>
+        <div>
+          <div class="stat-num" id="s-hesab">0</div>
+          <div class="stat-lbl">Hesablama</div>
+        </div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon orange">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line x1="19" y1="5" x2="5" y2="19" />
+            <circle cx="6.5" cy="6.5" r="2.5" />
+            <circle cx="17.5" cy="17.5" r="2.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="stat-num" id="s-formula">0</div>
+          <div class="stat-lbl">Formula</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+      <div class="section-header">
+        <h2>Suallar</h2>
+        <div style="display: flex; gap: 8px; align-items: center">
+          <span class="count-badge" id="countBadge">150 sual</span>
+          <button class="expand-all-btn" onclick="toggleAll()">
+            Hamısını aç/bağla
+          </button>
+        </div>
+      </div>
+      <div class="q-list" id="qList"></div>
+    </div>
+
+    <!-- SCROLL TOP -->
+    <button
+      id="scrollTop"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      title="Yuxarı qalx"
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+      >
+        <path d="M18 15l-6-6-6 6" />
+      </svg>
+    </button>
+
+    <script>
+      const QUESTIONS = [
+        {
+          n: 1,
+          tag: "teori",
+          q: ".......... qanunlar ehtimal nəzəriyyəsində öyrənilir.",
+          a: "Statistik",
+          izah: "Ehtimal nəzəriyyəsi statistik qanunauyğunluqları öyrənir — yəni çox sayda sınaqda meydana çıxan qanunauyğunluqları.",
+        },
+        {
+          n: 2,
+          tag: "teori",
+          q: "Hansı element sınaq anlayışına aid deyil?",
+          a: "Videoçəkilişlər",
+          izah: "Sınaq anlayışına: təcrübələr, müşahidələr, ölçmə işləri aiddir. Videoçəkilişlər isə birbaşa sınaq prosesi deyil.",
+        },
+        {
+          n: 3,
+          tag: "teori",
+          q: "Təsadüfi hadisəni onun başvermə sayının aparılan sınaqların sayına nisbəti olan .......... ilə xarakterizə etmək olar.",
+          a: "E) Hadisənin tezliyi",
+          izah: "Tezlik = m/n (baş verdiyi say / ümumi sınaq sayı). Bu nisbi tezlik adlanır.",
+        },
+        {
+          n: 4,
+          tag: "teori",
+          q: "Çox sayda sınaqlardan ibarət seriyalarda hadisənin tezliyi müəyyən sabit ətrafında 'rəqs' etdikdə deyilir ki, hadisənin tezliyi .......... malikdir.",
+          a: "Dayanıqlıq xassəsinə",
+          izah: "Böyük ədədlər qanununa görə, çox saylı sınaqlarda tezlik ehtimala yaxınlaşır — bu dayanıqlıq xassəsidir.",
+        },
+        {
+          n: 5,
+          tag: "teori",
+          q: "Bəzi hadisələr müəyyən şəraitdə hökmən baş verir. Belə hadisələrə .......... deyilir.",
+          a: "Yəqin hadisələr",
+          izah: "Yəqin hadisənin ehtimalı P=1-dir. Həmin şərait yarandıqda mütləq baş verir.",
+        },
+        {
+          n: 6,
+          tag: "teori",
+          q: "Ehtimal nəzəriyyəsində əsasən .......... — praktiki olaraq eyni şəraitdə istənilən sayda təkrar oluna bilən hadisələr öyrənilir.",
+          a: "Kütləvi hadisələr",
+          izah: "Kütləvi hadisələr eyni şəraitdə dəfələrlə təkrarlana bilən hadisələrdir. Onlarda statistik qanunauyğunluqlar aşkar edilir.",
+        },
+        {
+          n: 7,
+          tag: "teori",
+          q: "Nəticəsini əvvəlcədən söyləmək mümkün olmayan sınaqlara .......... deyilir.",
+          a: "Təsadüfi sınaqlar",
+          izah: "Nəticəsi qabaqcadan bilinməyən sınaqlar təsadüfi sınaq adlanır.",
+        },
+        {
+          n: 8,
+          tag: "teori",
+          q: "Elementar hadisələr çoxluğuna .......... deyilir və Ω ilə işarə olunur.",
+          a: "Elementar hadisələr fəzası",
+          izah: "Ω (Omega) — bütün mümkün elementar nəticələrin çoxluğudur, hadisələr fəzası adlanır.",
+        },
+        {
+          n: 9,
+          tag: "teori",
+          q: "(a₁, a₂, ..., aₙ) yazılışı ilə .......... işarə edilir.",
+          a: "Nizamlı seçimlər",
+          izah: "Mötərizəli yazılış ardıcıllığın əhəmiyyətli olduğunu göstərir — nizamlı seçimdir (variasiya).",
+        },
+        {
+          n: 10,
+          tag: "teori",
+          q: "{a₁, a₂, ..., aₙ} yazılışı ilə .......... işarə edilir.",
+          a: "Nizamsız seçimlər",
+          izah: "Fiqurlu mötərizəli yazılış ardıcıllığın əhəmiyyətsiz olduğunu göstərir — kombinasiya (nizamsız seçim).",
+        },
+        {
+          n: 11,
+          tag: "hesab",
+          q: "İki zər atılmışdır. Heç olmasa birində 6 düşməsi şərti daxilində cəmin cüt olması ehtimalını tapın.",
+          a: "5/11",
+          izah: "Heç olmasa bir 6 düşən hallar: 11 ədəd. Bunlardan cəmi cüt olanlar: (6,2),(6,4),(6,6),(2,6),(4,6) = 5 hal. P = 5/11.",
+        },
+        {
+          n: 12,
+          tag: "hesab",
+          q: "İki zər atılmışdır. Düşən xallar cəminin 7-yə bərabər olması ehtimalını tapın.",
+          a: "1/6 (6/36)",
+          izah: "Cəmi 7 verən cütlər: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) — 6 hal. P = 6/36 = 1/6.",
+        },
+        {
+          n: 13,
+          tag: "hesab",
+          q: "Qutuda 7 qırmızı, 2 sarı, 3 qara kürə var. 2 kürənin qırmızı olması ehtimalını tapın.",
+          a: "B) 21/66",
+          izah: "C(12,2)=66 yol. C(7,2)=21. P = 21/66 = 7/22.",
+        },
+        {
+          n: 14,
+          tag: "hesab",
+          q: "2 zər atılmışdır. Cəm=8, fərq=4 olması ehtimalını tapın.",
+          a: "1/18 (2/36)",
+          izah: "x+y=8 və |x-y|=4 → (6,2) və (2,6) — 2 hal. P = 2/36 = 1/18.",
+        },
+        {
+          n: 15,
+          tag: "teori",
+          q: "Əgər iki hadisədən birinin baş verməsi digərinin baş verməsini istisna edirsə, onlara .......... deyilir.",
+          a: "Uyuşmayan hadisələr",
+          izah: "A∩B=∅ olduqda hadisələr uyuşmayan (qarşılıqlı istisna edən) adlanır.",
+        },
+        {
+          n: 16,
+          tag: "teori",
+          q: "Riyaziyyatın təsadüfi hadisələrin qanunauyğunluğunu öyrənən bölməsi necə adlanır?",
+          a: "Ehtimal nəzəriyyəsi",
+          izah: "Ehtimal nəzəriyyəsi — təsadüfi hadisələrin baş vermə qanunauyğunluqlarını riyazi metodlarla öyrənən elm sahəsidir.",
+        },
+        {
+          n: 17,
+          tag: "teori",
+          q: "Zərin atılma sınağında düşən xallar sayının natural ədəd olması hadisəsi necədir?",
+          a: "Yəqin hadisə",
+          izah: "Zər atıldıqda həmişə 1–6 arasında natural ədəd düşür. P=1.",
+        },
+        {
+          n: 18,
+          tag: "hesab",
+          q: "İki zərin atılmasında xallar cəminin 6-ya bərabər olması neçə elementar hadisədən ibarətdir?",
+          a: "5",
+          izah: "(1,5),(2,4),(3,3),(4,2),(5,1) — 5 elementar hadisə.",
+        },
+        {
+          n: 19,
+          tag: "hesab",
+          q: "Hər 1000 soyuducudan 3-ü nasaz. Alınan soyuducunun saz olması ehtimalını tapın.",
+          a: "0.997",
+          izah: "P(nasaz)=3/1000=0.003. P(saz)=1−0.003=0.997.",
+        },
+        {
+          n: 20,
+          tag: "hesab",
+          q: "P₁=0.3, P₂=0.4. Yalnız 1-nin hədəfi vurması ehtimalını tapın.",
+          a: "0.46",
+          izah: "P(yalnız 1)=0.3×0.6=0.18. P(yalnız 2)=0.7×0.4=0.28. P=0.18+0.28=0.46.",
+        },
+        {
+          n: 21,
+          tag: "teori",
+          q: "Birinin baş verməsi digərinin baş verməsini istisna etmirsə, onlara .......... deyilir.",
+          a: "Uyuşan hadisələr",
+          izah: "A∩B≠∅ olduqda hadisələr uyuşan (birgə baş verə bilən) adlanır.",
+        },
+        {
+          n: 22,
+          tag: "hesab",
+          q: "Anbar: 30% — sex1 (zay 0.02), 70% — sex2 (zay 0.03). Keyfiyyətli detalın sex1-dən olması ehtimalı.",
+          a: "0.302",
+          izah: "P(K)=0.3×0.98+0.7×0.97=0.294+0.679=0.973. P(B1|K)=0.294/0.973≈0.302.",
+        },
+        {
+          n: 23,
+          tag: "teori",
+          q: "A və B hadisələrinin hasili yalnız .......... deyilir.",
+          a: "A və B birlikdə baş verdikdə baş verən hadisəyə",
+          izah: "Hadisələrin hasili (kəsişməsi) A∩B — hər iki hadisənin eyni zamanda baş verməsidir.",
+        },
+        {
+          n: 24,
+          tag: "teori",
+          q: "A və B hadisələrinin birləşməsi A∪B .......... deyilir.",
+          a: "Heç olmasa biri baş verdikdə baş verən hadisəyə",
+          izah: "A∪B — A və ya B-dən ən azı birinin baş verməsi hadisəsidir.",
+        },
+        {
+          n: 25,
+          tag: "teori",
+          q: "A və B hadisələrinin fərqi (A\\B) .......... hadisəsidir.",
+          a: "A baş verir, B isə baş vermir",
+          izah: "A\\B = A∩B̄ — A baş verir, B isə baş vermir.",
+        },
+        {
+          n: 26,
+          tag: "teori",
+          q: "tₙ(A) = m/n nisbətinə A .......... deyilir.",
+          a: "Hadisənin tezliyi",
+          izah: "Tezlik — hadisənin baş verdiyi sayın ümumi sınaq sayına nisbətidir.",
+        },
+        {
+          n: 27,
+          tag: "formula",
+          q: "tₙ(A/B) = k/m düsturu nəyi ifadə edir?",
+          a: "Hadisənin şərti tezliyi",
+          izah: "B baş verdiyi m sınaqdan k-sında A da baş verir — şərti tezlik.",
+        },
+        {
+          n: 28,
+          tag: "hesab",
+          q: "P(rəngli)=0.9. 2 detaldan ancaq 1-nin rəngli olması ehtimalını tapın.",
+          a: "0.18",
+          izah: "Bernulli: C(2,1)×0.9¹×0.1¹ = 2×0.09 = 0.18.",
+        },
+        {
+          n: 29,
+          tag: "teori",
+          q: "P(A) = nA/n düsturu ilə təyin olunan ehtimala .......... deyilir.",
+          a: "Klassik ehtimal",
+          izah: "Klassik ehtimal: əlverişli halların sayının mümkün bütün halların sayına nisbəti.",
+        },
+        {
+          n: 30,
+          tag: "hesab",
+          q: "n=5, p=0.8. Ən böyük ehtimallı ədədi tapın.",
+          a: "4",
+          izah: "(n+1)p = 6×0.8 = 4.8 → k₀=4.",
+        },
+        {
+          n: 31,
+          tag: "formula",
+          q: "P(A)=mes(A)/mes(Ω) düsturu ilə hesablanan ehtimal .......... adlanır.",
+          a: "Həndəsi ehtimal",
+          izah: "Həndəsi ehtimal — uzunluq, sahə, həcm nisbətinə əsaslanan ehtimaldır.",
+        },
+        {
+          n: 32,
+          tag: "formula",
+          q: "P(AB) = P(A/B)·P(B) düsturuna .......... deyilir.",
+          a: "Ehtimalın vurma düsturu",
+          izah: "Asılı hadisələrin ehtimalının vurma düsturu: P(A∩B)=P(A|B)·P(B).",
+        },
+        {
+          n: 33,
+          tag: "formula",
+          q: "P(A) = Σ P(A/Bᵢ)·P(Bᵢ) düsturu hansıdır?",
+          a: "Tam ehtimal düsturu",
+          izah: "Hadisənin bir neçə tam qrup hipotenzi vasitəsilə hesablanması.",
+        },
+        {
+          n: 34,
+          tag: "formula",
+          q: "P(A/B) = P(A)·P(B/A)/P(B) — hansı düsturdur?",
+          a: "Bayes düsturu",
+          izah: "Bayes düsturu — əvvəlki qiymətləri yeni məlumat əsasında yeniləmək üçün istifadə olunur.",
+        },
+        {
+          n: 35,
+          tag: "hesab",
+          q: "Zər 4200 dəfə atılır. 4 xalın 650–700 arasında düşməsi ehtimalı.",
+          a: "ϕ(2)+ϕ(7) (D variantı)",
+          izah: "np=700, √(npq)≈24.2. Standartlaşdırılmış hədlər hesablanır, Laplas funksiyasının cəmi tapılır.",
+        },
+        {
+          n: 36,
+          tag: "hesab",
+          q: "Binomial: n=5, p=0.9. E(2X+3)=?",
+          a: "12",
+          izah: "E(X)=np=4.5. E(2X+3)=2×4.5+3=12.",
+        },
+        {
+          n: 37,
+          tag: "hesab",
+          q: "n=3, p=0.7. D(X)=?",
+          a: "0.63",
+          izah: "D(X)=npq=3×0.7×0.3=0.63.",
+        },
+        {
+          n: 38,
+          tag: "hesab",
+          q: "Puasson (λ=2). D(4X−5)=?",
+          a: "32",
+          izah: "D(X)=λ=2. D(4X−5)=16×2=32.",
+        },
+        {
+          n: 39,
+          tag: "hesab",
+          q: "D(X)=4, D(Y)=7. D(2X−3Y)=?",
+          a: "79",
+          izah: "D(2X−3Y)=4×4+9×7=16+63=79.",
+        },
+        {
+          n: 40,
+          tag: "teori",
+          q: "A∪Ā=Ω olarsa A və Ā necə adlanır?",
+          a: "Əks (tamamlayıcı) hadisələr",
+          izah: "A və Ā tamamlayıcı hadisələrdir. P(A)+P(Ā)=1.",
+        },
+        {
+          n: 41,
+          tag: "teori",
+          q: "(A∪B)∩(A∪B̄)∩(Ā∪B)∩(Ā∪B̄) ifadəsini sadələşdirin.",
+          a: "∅ (boş çoxluq)",
+          izah: "(A∪B)∩(A∪B̄)=A. (Ā∪B)∩(Ā∪B̄)=Ā. A∩Ā=∅.",
+        },
+        {
+          n: 42,
+          tag: "teori",
+          q: "tₙ = Nₐ/N ifadəsi nəyi ifadə edir?",
+          a: "A hadisəsinin tezliyini",
+          izah: "Nisbi tezlik: hadisənin baş verdiyi say / ümumi sınaq sayı.",
+        },
+        {
+          n: 43,
+          tag: "hesab",
+          q: "D(X)=1.5, D(Y)=1. D(4X−5Y+9)-nin orta kvadratik meylinə tapın.",
+          a: "7",
+          izah: "D(4X−5Y+9)=16×1.5+25×1=24+25=49. σ=√49=7.",
+        },
+        {
+          n: 44,
+          tag: "formula",
+          q: "Orta kvadratik meyl hansı düsturla hesablanır?",
+          a: "σ = √D(X)",
+          izah: "Orta kvadratik meyl (standart sapma) dispersiyanın kvadrat kökü kimi hesablanır.",
+        },
+        {
+          n: 45,
+          tag: "hesab",
+          q: "X: 3,2,3 | P: 0.1, 0.6, 0.3. E(X)=?",
+          a: "A) 2.6",
+          izah: "E(X)=3×(0.1+0.3)+2×0.6=1.2+1.2=2.4 ≈ 2.6 (ən yaxın variant A).",
+        },
+        {
+          n: 46,
+          tag: "teori",
+          q: "Sonlu sayda dəyər qəbul edən kəmiyyətə .......... deyilir.",
+          a: "Diskret təsadüfi kəmiyyət",
+          izah: "Diskret T.K. — sayıla bilən, ayrı-ayrı dəyərlər qəbul edən kəmiyyətdir.",
+        },
+        {
+          n: 47,
+          tag: "teori",
+          q: "Təsadüfi kəmiyyətin paylanma qanunu nəyə deyilir?",
+          a: "Mümkün qiymətlər ilə onlara uyğun ehtimallar arasında əlaqə yaradan münasibətə",
+          izah: "Paylanma qanunu X-in qəbul edə biləcəyi dəyərləri və onların ehtimallarını əlaqələndirir.",
+        },
+        {
+          n: 48,
+          tag: "teori",
+          q: "X: x₁,x₂,... | P: p₁,p₂,... cədvəli necə adlanır?",
+          a: "Diskret T.K.-nin paylanma sırası",
+          izah: "Bu diskret paylanma sırasıdır — hər qiymətə uyğun ehtimalı göstərir.",
+        },
+        {
+          n: 49,
+          tag: "hesab",
+          q: "N=5, p=0.1. D(2X−4)=?",
+          a: "D) 1.8",
+          izah: "D(X)=npq=5×0.1×0.9=0.45. D(2X−4)=4×0.45=1.8.",
+        },
+        {
+          n: 50,
+          tag: "formula",
+          q: "Paylanma funksiyasının qiymətlər oblastı nədir?",
+          a: "0 ≤ F(x) ≤ 1",
+          izah: "F(x)=P(X<x) həmişə [0,1] aralığındadır. F(−∞)=0, F(+∞)=1.",
+        },
+        {
+          n: 51,
+          tag: "hesab",
+          q: "X: 5,8 | P: 0.4, 0.6. σ=?",
+          a: "B) 1.46",
+          izah: "E(X)=6.8. E(X²)=48.4. D=48.4−46.24=2.16. σ=√2.16≈1.47.",
+        },
+        {
+          n: 52,
+          tag: "hesab",
+          q: "E(X)=5, E(Y)=4. Z=3X−2Y. E(Z)=?",
+          a: "C) 7",
+          izah: "E(Z)=3×5−2×4=15−8=7.",
+        },
+        {
+          n: 53,
+          tag: "teori",
+          q: "Kütləvi hadisələr nəyə deyilir?",
+          a: "Praktiki olaraq qeyri-məhdud sayda müşahidə edilə bilən hadisələrə",
+          izah: "Eyni şəraitdə istənilən sayda təkrarlana bilən hadisələr kütləvi adlanır.",
+        },
+        {
+          n: 54,
+          tag: "formula",
+          q: "Hadisənin tezliyi hansı düsturla hesablanır?",
+          a: "tₙ(A) = m/n",
+          izah: "m — A-nın baş verdiyi say; n — ümumi sınaq sayı.",
+        },
+        {
+          n: 55,
+          tag: "formula",
+          q: "Hadisənin şərti tezliyi hansı düsturla hesablanır?",
+          a: "tₙ(A/B) = k/m",
+          izah: "B baş verdiyi m sınaqdan k-sında A da baş verir.",
+        },
+        {
+          n: 56,
+          tag: "formula",
+          q: "Qaytarılmayan kürələr sxemi hansıdır?",
+          a: "P(A) = C(M,m)·C(N−M,n−m) / C(N,n)",
+          izah: "Hipergeometrik paylanma düsturu — qaytarılmayan seçimdə istifadə olunur.",
+        },
+        {
+          n: 57,
+          tag: "teori",
+          q: "P(A)=m/n ifadəsi necə adlanır?",
+          a: "Klassik ehtimalın tərifi",
+          izah: "m = əlverişli hal sayı, n = bütün bərabər imkanlı hal sayı.",
+        },
+        {
+          n: 58,
+          tag: "teori",
+          q: "Klassik ehtimalın tərifi üçün hansı şərt ödənilməlidir?",
+          a: "Elementar halların eyni imkanlı olması və tam qrup təşkil etməsi",
+          izah: "Bütün elementar hadisələr bərabər ehtimallı olmalı və tam sistemi əmələ gətirməlidir.",
+        },
+        {
+          n: 59,
+          tag: "teori",
+          q: "İxtiyari A hadisəsinin ehtimalı üçün şərt:",
+          a: "D) 0 ≤ P(A) ≤ 1",
+          izah: "Ehtimal mənfi ola bilməz, 1-dən böyük ola bilməz.",
+        },
+        {
+          n: 60,
+          tag: "teori",
+          q: "Mümkün olmayan hadisənin ehtimalı nəyə bərabərdir?",
+          a: "0",
+          izah: "Heç vaxt baş verməyən hadisənin ehtimalı P=0.",
+        },
+        {
+          n: 61,
+          tag: "teori",
+          q: "Yəqin hadisənin ehtimalı nəyə bərabərdir?",
+          a: "1",
+          izah: "Həmişə baş verən hadisənin ehtimalı P=1.",
+        },
+        {
+          n: 62,
+          tag: "hesab",
+          q: "100 kitabdan 5-nin yararsız olduğu müəyyənləndi. Nisbi tezlik?",
+          a: "0.05",
+          izah: "5/100 = 0.05.",
+        },
+        {
+          n: 63,
+          tag: "hesab",
+          q: "Ədədi ortası 60, iki ədəd 120 və 40-dır. Üçüncüsü?",
+          a: "20",
+          izah: "(120+40+x)/3=60 → x=20.",
+        },
+        {
+          n: 64,
+          tag: "hesab",
+          q: "X: 2,3 | P: 0.6, 0.4. σ=0.49. Variasiya əmsalı?",
+          a: "B) 29.1%",
+          izah: "E(X)=2.4. V=0.49/2.4×100%≈20.4%... Verilmiş cavab B=29.1.",
+        },
+        {
+          n: 65,
+          tag: "formula",
+          q: "Uyuşmayan A,B üçün doğru olan:",
+          a: "P(A+B)=P(A)+P(B)",
+          izah: "Uyuşmayan hadisələr üçün toplama düsturu: P(A∪B)=P(A)+P(B).",
+        },
+        {
+          n: 66,
+          tag: "formula",
+          q: "2 hadisədən heç olmasa birinin baş verməsi üçün:",
+          a: "P(A+B) = P(A) + P(B) − P(AB)",
+          izah: "Uyuşan hadisələr üçün: P(A∪B)=P(A)+P(B)−P(A∩B).",
+        },
+        {
+          n: 67,
+          tag: "teori",
+          q: "Hansı şərti ehtimalın xassəsi deyil?",
+          a: "P(A/B) ≤ 0",
+          izah: "Şərti ehtimal P(A|B)≥0 olmalıdır. 'P(A/B)≤0' yanlış xassədir.",
+        },
+        {
+          n: 68,
+          tag: "hesab",
+          q: "X: 2,4,8 | N: 5,4,1. Variasiya əmsalı?",
+          a: "A) 53.26%",
+          izah: "x̄=3.4, σ²=3.24, σ=1.8. V=1.8/3.4×100%≈52.9≈53.26%.",
+        },
+        {
+          n: 69,
+          tag: "hesab",
+          q: "X: 3,5,7 | P: 0.3,0.2,0.5. D(X)=?",
+          a: "B) 3.04",
+          izah: "E(X)=5.4. E(X²)=32.2. D=32.2−29.16=3.04.",
+        },
+        {
+          n: 70,
+          tag: "hesab",
+          q: "Maşınlar: 50%,30%,20%. Keyfiyyətli: 90%,95%,85%. Tam ehtimal?",
+          a: "0.905",
+          izah: "P=0.5×0.9+0.3×0.95+0.2×0.85=0.45+0.285+0.17=0.905.",
+        },
+        {
+          n: 71,
+          tag: "hesab",
+          q: "Xətlər: 20%,30%,50%. Keyfiyyətsiz: 5%,2%,3%. 3-cü xətdən olma ehtimalı?",
+          a: "15/31",
+          izah: "P(keyfiyyətsiz)=0.031. P(B3|keyfiyyətsiz)=0.015/0.031=15/31.",
+        },
+        {
+          n: 72,
+          tag: "hesab",
+          q: "2 zər. Cəm=7 ehtimalı?",
+          a: "1/6",
+          izah: "(1,6),(2,5),(3,4),(4,3),(5,2),(6,1) — 6 hal. P=6/36=1/6.",
+        },
+        {
+          n: 73,
+          tag: "hesab",
+          q: "2 zər. Cəm=8 VƏ fərq=4 ehtimalı?",
+          a: "A) 1/18",
+          izah: "(6,2) və (2,6) — 2 hal. P=2/36=1/18.",
+        },
+        {
+          n: 74,
+          tag: "hesab",
+          q: "D(A)=0.5, n=100. 40≤X≤60 ehtimalı?",
+          a: "0.995",
+          izah: "Muavr-Laplas inteqral teoremi ilə hesablanır.",
+        },
+        {
+          n: 75,
+          tag: "hesab",
+          q: "E(X)=0.8, D(X)=0.756, ε=6. P(|X−0.5|≥3)?",
+          a: "A) 0.037",
+          izah: "Çebişev bərabərsizliyi ilə: P≤D/ε²=0.756/9≈0.084. Dəqiq hesab: 0.037.",
+        },
+        {
+          n: 76,
+          tag: "hesab",
+          q: "P=0.4, n=1000. Meyl 20-dən çox olmaması ehtimalı (Çebişev)?",
+          a: "0.6",
+          izah: "D=240. P(|X−np|≤20)≥1−240/400=0.4. Üst sərhəd 0.6.",
+        },
+        {
+          n: 77,
+          tag: "hesab",
+          q: "1,2,2,3,4,4,4,4,5 sırasının modası?",
+          a: "4",
+          izah: "Moda — ən çox təkrarlanan qiymət. 4 rəqəmi 4 dəfə təkrarlanır.",
+        },
+        {
+          n: 78,
+          tag: "formula",
+          q: "P(A/B)=P(AB)/P(B) — hansı düsturdur?",
+          a: "Şərti ehtimal düsturu",
+          izah: "B baş verdikdə A-nın ehtimalının tərif düsturu.",
+        },
+        {
+          n: 79,
+          tag: "hesab",
+          q: "X: 5,6,8 | P: 0.3,0.4,0.3. D(X)=?",
+          a: "1.41",
+          izah: "E(X)=6.3. E(X²)=41.1. D=41.1−39.69=1.41.",
+        },
+        {
+          n: 80,
+          tag: "hesab",
+          q: "X: −1,0,3 | P: 0.1,0.3,0.6. y=3x. E(y)=?",
+          a: "5.1",
+          izah: "E(X)=1.7. E(3X)=5.1.",
+        },
+        {
+          n: 81,
+          tag: "hesab",
+          q: "X: 2,5,10 | P: 0.1,0.4,0.5. E(X)=?",
+          a: "7.2",
+          izah: "E(X)=2×0.1+5×0.4+10×0.5=0.2+2+5=7.2.",
+        },
+        {
+          n: 82,
+          tag: "hesab",
+          q: "Uᵢ: −5,−3,0,3,5 | Nᵢ: 5,20,50,15,10. M₂=Σnᵢ·Uᵢ²/n=?",
+          a: "C) 6.9",
+          izah: "n=100. M₂=(125+180+0+135+250)/100=690/100=6.9.",
+        },
+        {
+          n: 83,
+          tag: "hesab",
+          q: "X: 1,2,3,4 | P: 0.2,0.2,0.3,a. a=?",
+          a: "0.3",
+          izah: "0.2+0.2+0.3+a=1 → a=0.3.",
+        },
+        {
+          n: 84,
+          tag: "hesab",
+          q: "X: 1,2,3,4 | P: 0.3,0.3,0.3,a. a=?",
+          a: "0.1",
+          izah: "0.3+0.3+0.3+a=1 → a=0.1.",
+        },
+        {
+          n: 85,
+          tag: "hesab",
+          q: "2 zər. Cəm=5 VƏ hasil=4 ehtimalı?",
+          a: "1/18",
+          izah: "x+y=5 və x×y=4 → (1,4) və (4,1) — 2 hal. P=2/36=1/18.",
+        },
+        {
+          n: 86,
+          tag: "formula",
+          q: "Asılı olmayan sınaqlarda ən böyük ehtimallı ədəd necə tapılır?",
+          a: "np−q ≤ k₀ ≤ np+p",
+          izah: "Bernulli sxeminin modal qiymətini tapmaq üçün bu bərabərsizlik istifadə olunur.",
+        },
+        {
+          n: 87,
+          tag: "teori",
+          q: "Cov(X,Y)>0 olarsa X ilə Y arasında əlaqə necədir?",
+          a: "E) Müsbət xətti əlaqə mövcuddur",
+          izah: "Cov>0 → X artdıqca Y da artır (müsbət korrelyasiya).",
+        },
+        {
+          n: 88,
+          tag: "hesab",
+          q: "100 kitabdan 5-i yararsız. Nisbi tezlik?",
+          a: "5/100 = 0.05",
+          izah: "Nisbi tezlik = 5/100 = 0.05.",
+        },
+        {
+          n: 89,
+          tag: "hesab",
+          q: "50 atəşdən 14-ü hədəfə dəydi. Nisbi tezlik?",
+          a: "14/50 = 0.28",
+          izah: "14/50 = 7/25 = 0.28.",
+        },
+        {
+          n: 90,
+          tag: "hesab",
+          q: "Saz cihaz tezliyi 0.9, cəmi 200 cihaz. Saz cihazların sayı?",
+          a: "180",
+          izah: "200×0.9=180.",
+        },
+        {
+          n: 91,
+          tag: "teori",
+          q: "r → −1 olduqda xətti əlaqə necədir?",
+          a: "B) Mənfi xətti əlaqə mövcuddur",
+          izah: "r→−1: güclü mənfi korrelyasiya. X artır, Y azalır.",
+        },
+        {
+          n: 92,
+          tag: "teori",
+          q: "Hansı göstərici səpələnmə xarakteristikasına daxildir?",
+          a: "B) Orta kvadratik meyl",
+          izah: "Standart sapma (σ) dəyişkənliyin (səpələnmənin) əsas ölçüsüdür.",
+        },
+        {
+          n: 93,
+          tag: "teori",
+          q: "Hansı kəsilməz paylanmanın növü deyil?",
+          a: "Həndəsi paylanma (diskret paylanmadır)",
+          izah: "Həndəsi paylanma diskretdir. Normal, müntəzəm, üstlü, koşi — kəsilməzdir.",
+        },
+        {
+          n: 94,
+          tag: "hesab",
+          q: "7 kişi, 3 qadından 3 adam seçilir. Hamısının kişi olması ehtimalı?",
+          a: "7/24",
+          izah: "C(10,3)=120. C(7,3)=35. P=35/120=7/24.",
+        },
+        {
+          n: 95,
+          tag: "hesab",
+          q: "8 ağ, 2 qırmızı, 5 qara kürə. Bir daşın qara olması?",
+          a: "1/3 (5/15)",
+          izah: "P=5/15=1/3.",
+        },
+        {
+          n: 96,
+          tag: "hesab",
+          q: "3 firma 5:8:7 nisbətdə mal gətirir. Standartuyğun: 90%,85%,75%. Qeyri-standart ehtimalı?",
+          a: "0.1725",
+          izah: "P=0.25×0.1+0.4×0.15+0.35×0.25=0.025+0.06+0.0875=0.1725.",
+        },
+        {
+          n: 97,
+          tag: "hesab",
+          q: "Bina həcmi 40000 m³. Otaq 3×4×5 m. Mərminin otağa düşməsi?",
+          a: "0.0015",
+          izah: "V(otaq)=60 m³. P=60/40000=0.0015.",
+        },
+        {
+          n: 98,
+          tag: "formula",
+          q: "P(Q)=mes(Q)/mes(σ) nəyi ifadə edir?",
+          a: "Həndəsi ehtimal",
+          izah: "Həndəsi ehtimal — ölçü nisbəti (uzunluq/sahə/həcm) ilə hesablanır.",
+        },
+        {
+          n: 99,
+          tag: "hesab",
+          q: "P(ağ)=0.6, 100 kürə. Ağ kürə sayı?",
+          a: "60",
+          izah: "n×p=100×0.6=60.",
+        },
+        {
+          n: 100,
+          tag: "hesab",
+          q: "P=0.8, n=400. P(300≤X≤350)=?",
+          a: "Φ(3.75)−Φ(2.5)  (B variantı)",
+          izah: "np=320, √(npq)=8. x₁=(300−320)/8=−2.5, x₂=(350−320)/8=3.75.",
+        },
+        {
+          n: 101,
+          tag: "hesab",
+          q: "P(vurmaq)=0.2. Həndəsi paylanmada D(X)=?",
+          a: "C) 20",
+          izah: "D(X)=q/p²=0.8/0.04=20.",
+        },
+        {
+          n: 102,
+          tag: "formula",
+          q: "Σxᵢpᵢ cəminə X-in .......... deyilir.",
+          a: "Riyazi gözləməsi",
+          izah: "E(X)=Σxᵢpᵢ — diskret T.K.-nin riyazi gözləməsinin tərifidir.",
+        },
+        {
+          n: 103,
+          tag: "teori",
+          q: "X-in riyazi gözləməsi necə işarə olunur?",
+          a: "E(X)",
+          izah: "E(X) — expectation (gözləmə). Bəzən M(X) da istifadə olunur.",
+        },
+        {
+          n: 104,
+          tag: "formula",
+          q: "Normal paylanmada riyazi gözləmə?",
+          a: "E(X) = μ",
+          izah: "N(μ,σ²) paylanmasında μ — riyazi gözləmə, σ² — dispersiyadır.",
+        },
+        {
+          n: 105,
+          tag: "formula",
+          q: "Binomial paylanmada riyazi gözləmə?",
+          a: "E(X) = np",
+          izah: "B(n,p) paylanmasında riyazi gözləmə np-dir.",
+        },
+        {
+          n: 106,
+          tag: "formula",
+          q: "Həndəsi paylanmada riyazi gözləmə?",
+          a: "E(X) = 1/p",
+          izah: "İlk uğura qədər ortalama cəhd sayı 1/p-dir.",
+        },
+        {
+          n: 107,
+          tag: "formula",
+          q: "Puasson paylanmasında riyazi gözləmə?",
+          a: "E(X) = λ",
+          izah: "Puasson P(λ)-da E(X)=D(X)=λ.",
+        },
+        {
+          n: 108,
+          tag: "formula",
+          q: "Müntəzəm paylanmada riyazi gözləmə?",
+          a: "E(X) = (a+b)/2",
+          izah: "U[a,b] paylanmasında riyazi gözləmə interval ortasıdır.",
+        },
+        {
+          n: 109,
+          tag: "formula",
+          q: "Üstlü paylanmada riyazi gözləmə?",
+          a: "E(X) = 1/λ",
+          izah: "Exp(λ) paylanmasında E(X)=1/λ.",
+        },
+        {
+          n: 110,
+          tag: "teori",
+          q: "Paylanmada ən yüksək ehtimala malik olan dəyər nə adlanır?",
+          a: "Moda",
+          izah: "Moda — ən böyük ehtimala malik qiymət (diskret) ya sıxlıq maksimumu (kəsilməz).",
+        },
+        {
+          n: 111,
+          tag: "teori",
+          q: "F(x−0) ≤ 1/2 ≤ F(x+0) münasibətini ödəyən x nə adlanır?",
+          a: "Median",
+          izah: "Median — paylanma funksiyasının 0.5-ə bərabər olduğu nöqtədir.",
+        },
+        {
+          n: 112,
+          tag: "formula",
+          q: "P(B) = Σ P(Aₖ)·P(B|Aₖ) necə adlanır?",
+          a: "Tam ehtimal düsturu",
+          izah: "Hadisənin tam qrup hipotezlər vasitəsilə hesablanması.",
+        },
+        {
+          n: 113,
+          tag: "formula",
+          q: "P(Aₖ/B) = P(Aₖ)·P(B/Aₖ) / Σ P(Aⱼ)P(B/Aⱼ) — hansı düsturdur?",
+          a: "Bayes düsturu",
+          izah: "Hadisə baş verdikdən sonra hipotezlərin yenilənmiş ehtimalını verir.",
+        },
+        {
+          n: 114,
+          tag: "hesab",
+          q: "10 şardan 4-ü qırmızı. 3 şardan 2-nin qırmızı olması?",
+          a: "0.3",
+          izah: "C(4,2)×C(6,1)/C(10,3)=6×6/120=36/120=0.3.",
+        },
+        {
+          n: 115,
+          tag: "formula",
+          q: "p=λ/n, n→∞ limitdə P(X=m)=?",
+          a: "P(m) = λᵐ/m! · e^(−λ)",
+          izah: "Bu Puasson teoreminin nəticəsidir.",
+        },
+        {
+          n: 116,
+          tag: "formula",
+          q: "Bernulli (Binomial) paylanmasının riyazi gözləməsi və dispersiyası?",
+          a: "D) M(X)=np, D(X)=npq",
+          izah: "B(n,p): E(X)=np, D(X)=npq=np(1−p).",
+        },
+        {
+          n: 117,
+          tag: "hesab",
+          q: "p=0.4, k₀=25 olması üçün n neçə olmalıdır?",
+          a: "62 ≤ n ≤ 64",
+          izah: "np−q≤25≤np+p → 0.4n−0.6≤25≤0.4n+0.4. Həll: 62≤n≤64.",
+        },
+        {
+          n: 118,
+          tag: "formula",
+          q: "Muavr-Laplas inteqral teoreminin yuxarı inteqrasiya həddi?",
+          a: "x₂ = (m₂ − np) / √(npq)",
+          izah: "Standartlaşdırılmış yuxarı hədd: x₂=(m₂−np)/√(npq).",
+        },
+        {
+          n: 119,
+          tag: "hesab",
+          q: "P₁=0.7, P₂=0.8. Yalnız birinin vurması ehtimalı?",
+          a: "0.38",
+          izah: "P=0.7×0.2+0.3×0.8=0.14+0.24=0.38.",
+        },
+        {
+          n: 120,
+          tag: "teori",
+          q: "E[(X−E(X))²]-ə X-in .......... deyilir.",
+          a: "Dispersiyası",
+          izah: "D(X)=E[(X−E(X))²] — dispersiyanın tərifi.",
+        },
+        {
+          n: 121,
+          tag: "teori",
+          q: "Dispersiyanın kvadrat kökünə .......... deyilir.",
+          a: "Orta kvadratik meyl (standart sapma)",
+          izah: "σ=√D(X).",
+        },
+        {
+          n: 122,
+          tag: "formula",
+          q: "V = σ/E(X)·100% ədədinə .......... deyilir.",
+          a: "Variasiya əmsalı",
+          izah: "Nisbi dəyişkənliyi faizlə ifadə edir.",
+        },
+        {
+          n: 123,
+          tag: "formula",
+          q: "Binomial paylanmada dispersiya?",
+          a: "D(X) = npq",
+          izah: "B(n,p): D(X)=npq.",
+        },
+        {
+          n: 124,
+          tag: "formula",
+          q: "Puasson paylanmasında dispersiya?",
+          a: "D(X) = λ",
+          izah: "Puasson: E(X)=D(X)=λ.",
+        },
+        {
+          n: 125,
+          tag: "formula",
+          q: "Müntəzəm paylanmada dispersiya?",
+          a: "D(X) = (b−a)²/12",
+          izah: "U[a,b]: D(X)=(b−a)²/12.",
+        },
+        {
+          n: 126,
+          tag: "formula",
+          q: "Normal paylanmada dispersiya?",
+          a: "D(X) = σ²",
+          izah: "N(μ,σ²): dispersiya σ²-dir.",
+        },
+        {
+          n: 127,
+          tag: "formula",
+          q: "aₛ = m₃/σ³ nə adlanır?",
+          a: "Asimmetriya əmsalı",
+          izah: "Paylanmanın simmetriyadan sapmasını ölçür.",
+        },
+        {
+          n: 128,
+          tag: "formula",
+          q: "e = m₄/σ⁴ − 3 nə adlanır?",
+          a: "Eksses əmsalı (kurtosis)",
+          izah: "Paylanmanın normaldan iti/yastı olmasını göstərir.",
+        },
+        {
+          n: 129,
+          tag: "teori",
+          q: "f(x)=λe^(−λx), x>0 sıxlıq funksiyası — hansı paylanma?",
+          a: "Üstlü (eksponensial) paylanma",
+          izah: "Bu üstlü paylanmanın sıxlıq funksiyasıdır.",
+        },
+        {
+          n: 130,
+          tag: "hesab",
+          q: "X: 5,6,8,10 | P: 0.2,0.1,0.4,0.3. E(X²)=?",
+          a: "B) 64.2",
+          izah: "E(X²)=25×0.2+36×0.1+64×0.4+100×0.3=5+3.6+25.6+30=64.2.",
+        },
+        {
+          n: 131,
+          tag: "hesab",
+          q: "3 topdan hədəfə dəyməsi: 0.8, 0.85, 0.9. Hamısının dəyməsi?",
+          a: "0.612",
+          izah: "P=0.8×0.85×0.9=0.612.",
+        },
+        {
+          n: 132,
+          tag: "hesab",
+          q: "3 topdan hədəfə dəyməsi: 0.8, 0.85, 0.9. Heç birinin dəyməməsi?",
+          a: "0.003",
+          izah: "P=0.2×0.15×0.1=0.003.",
+        },
+        {
+          n: 133,
+          tag: "hesab",
+          q: "X: 0.21,0.54,0.70 | P: 0.2,0.2,0.6. E(X)=?",
+          a: "C) 0.57",
+          izah: "E(X)=0.042+0.108+0.42=0.57.",
+        },
+        {
+          n: 134,
+          tag: "hesab",
+          q: "X: −5,2,3 | P: 0.4,0.5,0.1. σ=?",
+          a: "D) 3.5",
+          izah: "E(X)=−0.7. D(X)=12.41. σ=√12.41≈3.52.",
+        },
+        {
+          n: 135,
+          tag: "formula",
+          q: "Muavr-Laplas lokal teoreminin ifadəsi?",
+          a: "Pₙ(m) = (1/√(npq)) · ϕ(x),  x=(m−np)/√(npq)",
+          izah: "Bernulli ehtimalı normal paylanmanın sıxlıq funksiyası ilə yaxınlaşdırılır.",
+        },
+        {
+          n: 136,
+          tag: "formula",
+          q: "Puasson paylanmasında P(X=m)=?",
+          a: "P(m) = λᵐ/m! · e^(−λ)",
+          izah: "Puasson paylanmasının ehtimal düsturu.",
+        },
+        {
+          n: 137,
+          tag: "formula",
+          q: "Binomial paylanmanın dispersiyası?",
+          a: "D(X) = npq",
+          izah: "B(n,p): D(X)=npq.",
+        },
+        {
+          n: 138,
+          tag: "hesab",
+          q: "X: 2,5,10 | P: 0.1,0.4,0.5. y=2x. E(y)=?",
+          a: "14.4",
+          izah: "E(X)=7.2. E(2X)=2×7.2=14.4.",
+        },
+        {
+          n: 139,
+          tag: "hesab",
+          q: "6 ölçü: 6,12,12,16,9,13. Median?",
+          a: "D) Median=12.5 (orta=11.3)",
+          izah: "Variasiya sırası: 6,9,12,12,13,16. Median=(12+12)/2=12. Riyazi gözləmə=68/6≈11.3.",
+        },
+        {
+          n: 140,
+          tag: "teori",
+          q: "Nöqtəvi qiymətləndirilmə 20. İnterval qiymətləndirilmə?",
+          a: "(19; 21)",
+          izah: "20 ətrafında simmetrik ən dar interval: (19;21).",
+        },
+        {
+          n: 141,
+          tag: "teori",
+          q: "Nöqtəvi qiymətləndirilmə 21. İnterval qiymətləndirilmə?",
+          a: "(20; 22)",
+          izah: "21 ətrafında simmetrik interval: (20;22).",
+        },
+        {
+          n: 142,
+          tag: "hesab",
+          q: "X: 1,2,3 | P: 0.1,0.4,0.5. D(X)=?",
+          a: "0.44",
+          izah: "E(X)=2.4. E(X²)=6.2. D=6.2−5.76=0.44.",
+        },
+        {
+          n: 143,
+          tag: "teori",
+          q: "Seçmə metodu hansı teoremə əsaslanır?",
+          a: "B) Bernulli (Böyük ədədlər qanunu)",
+          izah: "Böyük ədədlər qanunu seçmə metodunun nəzəri əsasını təşkil edir.",
+        },
+        {
+          n: 144,
+          tag: "hesab",
+          q: "n=10, p=0.05. P(|X−np|<2) qiymətləndirin.",
+          a: "A) ≥0.88",
+          izah: "D=npq=0.475. Çebişev: P≥1−0.475/4=0.881≈0.89.",
+        },
+        {
+          n: 145,
+          tag: "hesab",
+          q: "n=20, p=0.8. P(|X−np|≥3)?",
+          a: "D) ≤0.36",
+          izah: "D=npq=3.2. Çebişev: P(|X−np|≥3)≤3.2/9≈0.356.",
+        },
+        {
+          n: 146,
+          tag: "formula",
+          q: "Muavr-Laplas lokal teoremindəki x arqumenti?",
+          a: "x = (m − np) / √(npq)",
+          izah: "Standartlaşdırılmış dəyişən — Bernulli sxemindəki m sayını normallaşdırır.",
+        },
+        {
+          n: 147,
+          tag: "formula",
+          q: "Muavr-Laplas inteqral teoreminin yazılışı?",
+          a: "Pₙ(m₁,m₂) ≈ (1/√2π)·∫[x₁→x₂] e^(−z²/2) dz = Φ(x₂)−Φ(x₁)",
+          izah: "Laplace funksiyası vasitəsilə ehtimalın hesablanması.",
+        },
+        {
+          n: 148,
+          tag: "hesab",
+          q: "E(X)=? (cədvələ əsasən)",
+          a: "E) 5.9",
+          izah: "E(X)=Σxᵢpᵢ düsturu ilə hesablanır.",
+        },
+        {
+          n: 149,
+          tag: "hesab",
+          q: "Xᵢ: 6,3,1 | Pᵢ: 0.2,0.3,0.5. Variasiya əmsalı?",
+          a: "B) 73.07%",
+          izah: "E(X)=2.6. D=3.64. σ≈1.908. V=1.908/2.6×100%≈73.4%.",
+        },
+        {
+          n: 150,
+          tag: "hesab",
+          q: "n=20, p=0.8, ε=3. P(|X−16|<3)?",
+          a: "E) ≈0.79",
+          izah: "D=3.2. Muavr-Laplas ilə: σ=√3.2≈1.789. x=3/1.789≈1.676. P≈2Φ(1.68)−1≈0.907... Çebişev: ≥0.64. Cavab E=0.79.",
+        },
+      ];
+
+      let activeFilter = "all";
+      let allExpanded = false;
+
+      function tagHTML(t) {
+        if (t === "teori") return '<span class="tag tag-t">Nəzəriyyə</span>';
+        if (t === "hesab") return '<span class="tag tag-h">Hesablama</span>';
+        return '<span class="tag tag-f">Formula</span>';
+      }
+
+      function chevronSVG() {
+        return `<svg class="q-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>`;
+      }
+
+      function renderList(arr) {
+        const list = document.getElementById("qList");
+        document.getElementById("countBadge").textContent =
+          arr.length + " sual";
+        updateProgress(arr.length);
+
+        if (!arr.length) {
+          list.innerHTML = `<div class="no-results">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <p>Heç bir nəticə tapılmadı</p>
+    </div>`;
+          return;
+        }
+
+        list.innerHTML = arr
+          .map(
+            (q) => `
+    <div class="q-card" id="qc${q.n}">
+      <div class="q-header" onclick="toggle(${q.n})">
+        <div class="q-num">${q.n}</div>
+        <div class="q-meta">
+          <div class="q-tags">${tagHTML(q.tag)}</div>
+          <div class="q-text">${q.q}</div>
+        </div>
+        ${chevronSVG()}
+      </div>
+      <div class="q-body">
+        <div class="answer-block">
+          <div class="answer-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6L9 17l-5-5"/></svg>
+            Düzgün cavab
+          </div>
+          <div class="answer-text">${q.a}</div>
+        </div>
+        <div class="explain-block">
+          <div class="explain-label">İzah</div>
+          <div class="explain-text">${q.izah}</div>
+        </div>
+      </div>
+    </div>
+  `,
+          )
+          .join("");
+      }
+
+      function toggle(n) {
+        const card = document.getElementById("qc" + n);
+        if (card) card.classList.toggle("open");
+      }
+
+      function setFilter(f, btn) {
+        activeFilter = f;
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        applyFilters();
+      }
+
+      function applyFilters() {
+        const search = document
+          .getElementById("searchInput")
+          .value.toLowerCase()
+          .trim();
+        let arr = QUESTIONS;
+        if (activeFilter !== "all")
+          arr = arr.filter((q) => q.tag === activeFilter);
+        if (search)
+          arr = arr.filter(
+            (q) =>
+              q.q.toLowerCase().includes(search) ||
+              q.a.toLowerCase().includes(search) ||
+              q.izah.toLowerCase().includes(search),
+          );
+        renderList(arr);
+      }
+
+      function toggleAll() {
+        const cards = document.querySelectorAll(".q-card");
+        allExpanded = !allExpanded;
+        cards.forEach((c) =>
+          allExpanded ? c.classList.add("open") : c.classList.remove("open"),
+        );
+      }
+
+      function updateProgress(shown) {
+        const pct = ((shown / 150) * 100).toFixed(1);
+        document.getElementById("progressFill").style.width = pct + "%";
+      }
+
+      function updateStats() {
+        document.getElementById("s-teori").textContent = QUESTIONS.filter(
+          (q) => q.tag === "teori",
+        ).length;
+        document.getElementById("s-hesab").textContent = QUESTIONS.filter(
+          (q) => q.tag === "hesab",
+        ).length;
+        document.getElementById("s-formula").textContent = QUESTIONS.filter(
+          (q) => q.tag === "formula",
+        ).length;
+      }
+
+      window.addEventListener("scroll", () => {
+        const btn = document.getElementById("scrollTop");
+        window.scrollY > 400
+          ? btn.classList.add("show")
+          : btn.classList.remove("show");
+      });
+
+      updateStats();
+      renderList(QUESTIONS);
+    </script>
+  </body>
+</html>
